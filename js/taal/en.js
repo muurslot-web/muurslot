@@ -2,6 +2,11 @@
    Gemaakt met talen/bouw.py-hulpmiddelen; ontbreekt een tekst, dan toont de site het Nederlands.
    VERTALING_DOCS: voorwaarden, privacy, retour, herroepen en de huurovereenkomst in deze taal. */
 window.VERTALING = {
+ "Code van {naam}: {p} voordeel.": "Code from {naam}: {p} off.",
+ "Deze code kennen we niet. Vraag hem even na bij je fietsenmaker.": "We don’t recognise this code. Please check it with your bike shop.",
+ "Voordeel via {naam}": "Discount through {naam}",
+ "Code van je fietsenmaker": "Your bike shop’s code",
+ "{p} met de code van je fietsenmaker": "{p} with your bike shop’s code",
  "2 (tweede anker {p}, slot {slot})": "2 (second anchor {p}, {slot})",
  "5 tot 100 m": "5 to 100 m",
  "<b>Het versturen is niet gelukt.</b>Je gegevens staan nog hier. Probeer het over een paar minuten nog eens. Lukt het dan weer niet, <a href=\"{link}\">mail de opdracht</a>.": "<b>Sending did not work.</b>Your details are still here. Try again in a few minutes. If it still doesn’t work, <a href=\"{link}\">email the job</a>.",
@@ -20,7 +25,7 @@ window.VERTALING = {
  "Als er iets duurs tussen staat": "If there is something expensive among them",
  "Bakfiets": "Cargo bike",
  "Bakfiets. Genoeg lengte om er echt omheen te komen.": "Cargo bike. Enough length to really get around it.",
- "Bedankt. Zet {bon} op de bon van {klant}. Wij nemen binnen een werkdag contact op om de plek af te stemmen en de montagedag in te plannen. Daarna sturen we jou een factuur van {factuur}, je commissie van {commissie} is er dan al vanaf.": "Thank you. Put {bon} on {klant}'s receipt. We will contact them within one working day to agree the spot and schedule the installation day. Then we send you an invoice for {factuur}; your commission of {commissie} is already deducted.",
+ "Bedankt. Zet {bon} op de bon van {klant}. Wij nemen binnen een werkdag contact op om de plek af te stemmen en de montagedag in te plannen. Daarna sturen we jou een factuur van {factuur}, je vergoeding van {commissie} is er dan al vanaf.": "Thank you. Put {bon} on {klant}'s receipt. We will contact them within one working day to agree the spot and schedule the installation day. Then we send you an invoice for {factuur}; your fee of {commissie} is already deducted.",
  "Bekijk de prijs": "See the price",
  "Bekijk het filmpje: {wat}": "Watch the video: {wat}",
  "Bestellen met betalingsverplichting": "Order with obligation to pay",
@@ -43,7 +48,7 @@ window.VERTALING = {
  "Een caravan wordt niet opgetild maar aangekoppeld en weggereden. Daar helpt een anker pas tegen als er een zware ketting doorheen loopt.": "A caravan is not lifted but hitched up and towed away. An anchor only helps against that if a heavy chain runs through it.",
  "Een e-bike kost al gauw drie mille en is daarmee interessant genoeg om gericht op af te komen.": "An e-bike easily costs three thousand euros, which makes it interesting enough to be targeted.",
  "Een racefiets van een paar duizend euro wordt bijna altijd binnen gezet, en dat is ook het beste. Maar in de praktijk staat hij regelmatig even in de schuur, in de gang of tegen de gevel — na een rit, tijdens het uitladen, als de garage openstaat. Precies dan is hij weg. Een anker met een ketting die er al aan hangt kost je vijf seconden. Check ook je polis: een losse fietsverzekering eist vrijwel altijd een goedgekeurd slot, ook als je fiets alleen thuis staat.": "A road bike worth a few thousand euros almost always goes indoors, and that is best. But in practice it regularly stands in the shed, in the hall or against the wall for a moment — after a ride, while unloading, when the garage is open. That is exactly when it disappears. An anchor with a chain already hanging on it takes you five seconds. Also check your policy: separate bike insurance almost always requires an approved lock, even if your bike only stands at home.",
- "Een schijfremslot voorkomt wegrijden, niet wegdragen. Pas als de ketting door een verankerd punt loopt, moet een dief de muur mee. InShared rekent €400 eigen risico in plaats van €200 als je scooter niet aan een in de grond verankerd voorwerp vastzat. Dat verschil is al twee keer de montage.": "A disc lock prevents riding away, not carrying away. Only when the chain runs through an anchored point does a thief have to take the wall with it. InShared charges a €400 excess instead of €200 if your scooter was not locked to an object anchored in the ground. That difference alone is twice the installation.",
+ "Een schijfremslot voorkomt wegrijden, niet wegdragen. Pas als de ketting door een verankerd punt loopt, moet een dief de muur mee. InShared rekent €400 eigen risico in plaats van €200 als je scooter niet aan een in de grond verankerd voorwerp vastzat. Dat verschil is al net zoveel als de montage.": "A disc lock prevents riding away, not carrying away. Only when the chain runs through an anchored point does a thief have to take the wall with it. InShared charges a €400 excess instead of €200 if your scooter was not locked to an object anchored in the ground. That difference alone is as much as the installation.",
  "Een stadsfiets is zelden het doelwit van een georganiseerde dief, maar wel van de gelegenheidsdief met een kniptang.": "A city bike is rarely the target of an organised thief, but it is the target of the opportunist with bolt cutters.",
  "Een tweede anker kost minder, omdat we er toch staan. Met het tweede slot erbij komt er <b>{p} per maand</b> bij.": "A second anchor costs less, because we are there anyway. With the second lock it adds <b>{p} a month</b>.",
  "Een tweede anker kost minder, omdat we er toch staan. Zonder slot komt er <b>{p} per maand</b> bij.": "A second anchor costs less, because we are there anyway. Without a lock it adds <b>{p} a month</b>.",

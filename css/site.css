@@ -217,6 +217,12 @@ img{display:block;max-width:100%}
 .lines div[hidden],.check div[hidden]{display:none}
 .lines .tot{border-top:1px solid var(--line);margin-top:6px;padding-top:9px;color:var(--ink)}
 .lines .tot b{font-family:var(--display);font-size:28px;font-variant-numeric:tabular-nums}
+.code-veld{margin:14px 0 0;max-width:380px;display:flex;flex-direction:column;gap:4px}
+.code-veld label{font-size:14px;color:var(--ink);font-weight:600}
+.code-veld input{width:100%;text-transform:uppercase}
+.code-veld input::placeholder{text-transform:none}
+.code-msg{font-size:13px;min-height:1em}
+.code-msg.ok{color:var(--go)}
 .acts{display:flex;flex-wrap:wrap;gap:10px}
 .btn{background:var(--go);color:#fff;padding:13px 24px;border-radius:5px;font-weight:600;
   text-decoration:none;display:inline-block;font-family:var(--body);font-size:16px}

@@ -2,6 +2,11 @@
    Gemaakt met talen/bouw.py-hulpmiddelen; ontbreekt een tekst, dan toont de site het Nederlands.
    VERTALING_DOCS: voorwaarden, privacy, retour, herroepen en de huurovereenkomst in deze taal. */
 window.VERTALING = {
+ "Code van {naam}: {p} voordeel.": "Código de {naam}: {p} de ventaja.",
+ "Deze code kennen we niet. Vraag hem even na bij je fietsenmaker.": "No reconocemos este código. Compruébalo con tu tienda de bicis.",
+ "Voordeel via {naam}": "Ventaja a través de {naam}",
+ "Code van je fietsenmaker": "Código de tu tienda de bicis",
+ "{p} met de code van je fietsenmaker": "{p} con el código de tu tienda de bicis",
  "2 (tweede anker {p}, slot {slot})": "2 (segundo anclaje {p}, {slot})",
  "5 tot 100 m": "De 5 a 100 m",
  "<b>Het versturen is niet gelukt.</b>Je gegevens staan nog hier. Probeer het over een paar minuten nog eens. Lukt het dan weer niet, <a href=\"{link}\">mail de opdracht</a>.": "<b>No se ha podido enviar.</b>Tus datos siguen aquí. Inténtalo de nuevo dentro de unos minutos. Si vuelve a fallar, <a href=\"{link}\">envía el encargo por correo</a>.",
@@ -20,7 +25,7 @@ window.VERTALING = {
  "Als er iets duurs tussen staat": "Si hay algo caro",
  "Bakfiets": "Bicicleta de carga",
  "Bakfiets. Genoeg lengte om er echt omheen te komen.": "Bicicleta de carga. Longitud suficiente para rodearla de verdad.",
- "Bedankt. Zet {bon} op de bon van {klant}. Wij nemen binnen een werkdag contact op om de plek af te stemmen en de montagedag in te plannen. Daarna sturen we jou een factuur van {factuur}, je commissie van {commissie} is er dan al vanaf.": "Gracias. Pon {bon} en el ticket de {klant}. Nos pondremos en contacto en un día laborable para acordar el lugar y planificar el día de instalación. Después te enviaremos una factura de {factuur}, con tu comisión de {commissie} ya descontada.",
+ "Bedankt. Zet {bon} op de bon van {klant}. Wij nemen binnen een werkdag contact op om de plek af te stemmen en de montagedag in te plannen. Daarna sturen we jou een factuur van {factuur}, je vergoeding van {commissie} is er dan al vanaf.": "Gracias. Pon {bon} en el ticket de {klant}. Nos pondremos en contacto en un día laborable para acordar el lugar y planificar el día de instalación. Después te enviaremos una factura de {factuur}, con tu compensación de {commissie} ya descontada.",
  "Bekijk de prijs": "Ver el precio",
  "Bekijk het filmpje: {wat}": "Ver el vídeo: {wat}",
  "Bestellen met betalingsverplichting": "Pedido con obligación de pago",
@@ -43,7 +48,7 @@ window.VERTALING = {
  "Een caravan wordt niet opgetild maar aangekoppeld en weggereden. Daar helpt een anker pas tegen als er een zware ketting doorheen loopt.": "Una caravana no se levanta: se engancha y se la llevan. Un anclaje solo lo impide si pasa por él una cadena pesada.",
  "Een e-bike kost al gauw drie mille en is daarmee interessant genoeg om gericht op af te komen.": "Una bicicleta eléctrica cuesta fácilmente tres mil euros, lo bastante para que vayan a por ella a propósito.",
  "Een racefiets van een paar duizend euro wordt bijna altijd binnen gezet, en dat is ook het beste. Maar in de praktijk staat hij regelmatig even in de schuur, in de gang of tegen de gevel — na een rit, tijdens het uitladen, als de garage openstaat. Precies dan is hij weg. Een anker met een ketting die er al aan hangt kost je vijf seconden. Check ook je polis: een losse fietsverzekering eist vrijwel altijd een goedgekeurd slot, ook als je fiets alleen thuis staat.": "Una bici de carretera de unos miles de euros casi siempre se guarda dentro, y es lo mejor. Pero en la práctica a menudo se queda un rato en el cobertizo, en el pasillo o apoyada en la fachada: después de una salida, mientras descargas, cuando el garaje está abierto. Justo entonces desaparece. Un anclaje con una cadena ya colgada te lleva cinco segundos. Revisa también tu póliza: un seguro de bicicleta suelto casi siempre exige un candado homologado, aunque tu bici solo esté en casa.",
- "Een schijfremslot voorkomt wegrijden, niet wegdragen. Pas als de ketting door een verankerd punt loopt, moet een dief de muur mee. InShared rekent €400 eigen risico in plaats van €200 als je scooter niet aan een in de grond verankerd voorwerp vastzat. Dat verschil is al twee keer de montage.": "Un candado de disco evita que se lo lleven rodando, no que se lo lleven a cuestas. Solo cuando la cadena pasa por un punto anclado, el ladrón tendría que llevarse la pared. InShared aplica una franquicia de 400 € en lugar de 200 € si tu scooter no estaba atado a un objeto anclado al suelo. Esa diferencia ya equivale a dos instalaciones.",
+ "Een schijfremslot voorkomt wegrijden, niet wegdragen. Pas als de ketting door een verankerd punt loopt, moet een dief de muur mee. InShared rekent €400 eigen risico in plaats van €200 als je scooter niet aan een in de grond verankerd voorwerp vastzat. Dat verschil is al net zoveel als de montage.": "Un candado de disco evita que se lo lleven rodando, no que se lo lleven a cuestas. Solo cuando la cadena pasa por un punto anclado, el ladrón tendría que llevarse la pared. InShared aplica una franquicia de 400 € en lugar de 200 € si tu scooter no estaba atado a un objeto anclado al suelo. Esa diferencia ya equivale a lo que cuesta la instalación.",
  "Een stadsfiets is zelden het doelwit van een georganiseerde dief, maar wel van de gelegenheidsdief met een kniptang.": "Una bici urbana rara vez es el objetivo de un ladrón organizado, pero sí del ladrón ocasional con una cizalla.",
  "Een tweede anker kost minder, omdat we er toch staan. Met het tweede slot erbij komt er <b>{p} per maand</b> bij.": "Un segundo anclaje cuesta menos, porque ya estamos allí. Con el segundo candado se suman <b>{p} al mes</b>.",
  "Een tweede anker kost minder, omdat we er toch staan. Zonder slot komt er <b>{p} per maand</b> bij.": "Un segundo anclaje cuesta menos, porque ya estamos allí. Sin candado se suman <b>{p} al mes</b>.",

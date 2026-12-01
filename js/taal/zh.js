@@ -2,6 +2,11 @@
    Gemaakt met talen/bouw.py-hulpmiddelen; ontbreekt een tekst, dan toont de site het Nederlands.
    VERTALING_DOCS: voorwaarden, privacy, retour, herroepen en de huurovereenkomst in deze taal. */
 window.VERTALING = {
+ "Code van {naam}: {p} voordeel.": "{naam} 的优惠码：优惠 {p}。",
+ "Deze code kennen we niet. Vraag hem even na bij je fietsenmaker.": "无法识别此优惠码，请向您的自行车店核实。",
+ "Voordeel via {naam}": "通过 {naam} 的优惠",
+ "Code van je fietsenmaker": "自行车店优惠码",
+ "{p} met de code van je fietsenmaker": "使用自行车店优惠码：{p}",
  "2 (tweede anker {p}, slot {slot})": "2（第二个锚具 {p}，{slot}）",
  "5 tot 100 m": "5 至 100 米",
  "<b>Het versturen is niet gelukt.</b>Je gegevens staan nog hier. Probeer het over een paar minuten nog eens. Lukt het dan weer niet, <a href=\"{link}\">mail de opdracht</a>.": "<b>发送失败。</b>您填写的信息仍保留在这里。请过几分钟再试。如果仍然失败，请<a href=\"{link}\">通过电子邮件发送订单</a>。",
@@ -20,7 +25,7 @@ window.VERTALING = {
  "Als er iets duurs tussen staat": "如果有贵重物品",
  "Bakfiets": "货运自行车",
  "Bakfiets. Genoeg lengte om er echt omheen te komen.": "货运自行车。长度足够真正绕一圈。",
- "Bedankt. Zet {bon} op de bon van {klant}. Wij nemen binnen een werkdag contact op om de plek af te stemmen en de montagedag in te plannen. Daarna sturen we jou een factuur van {factuur}, je commissie van {commissie} is er dan al vanaf.": "谢谢。请在 {klant} 的小票上计入 {bon}。我们会在一个工作日内联系客户，确认位置并安排安装日期。之后我们会向您开具 {factuur} 的发票，您的佣金 {commissie} 已经扣除。",
+ "Bedankt. Zet {bon} op de bon van {klant}. Wij nemen binnen een werkdag contact op om de plek af te stemmen en de montagedag in te plannen. Daarna sturen we jou een factuur van {factuur}, je vergoeding van {commissie} is er dan al vanaf.": "谢谢。请在 {klant} 的小票上计入 {bon}。我们会在一个工作日内联系客户，确认位置并安排安装日期。之后我们会向您开具 {factuur} 的发票，您的报酬 {commissie} 已经扣除。",
  "Bekijk de prijs": "查看价格",
  "Bekijk het filmpje: {wat}": "观看视频：{wat}",
  "Bestellen met betalingsverplichting": "提交订单（需付款）",
@@ -43,7 +48,7 @@ window.VERTALING = {
  "Een caravan wordt niet opgetild maar aangekoppeld en weggereden. Daar helpt een anker pas tegen als er een zware ketting doorheen loopt.": "房车不会被抬走，而是被挂上车开走。只有穿过一条粗链条，锚具才能起作用。",
  "Een e-bike kost al gauw drie mille en is daarmee interessant genoeg om gericht op af te komen.": "一辆电动自行车动辄三千欧元，足以让小偷专门盯上。",
  "Een racefiets van een paar duizend euro wordt bijna altijd binnen gezet, en dat is ook het beste. Maar in de praktijk staat hij regelmatig even in de schuur, in de gang of tegen de gevel — na een rit, tijdens het uitladen, als de garage openstaat. Precies dan is hij weg. Een anker met een ketting die er al aan hangt kost je vijf seconden. Check ook je polis: een losse fietsverzekering eist vrijwel altijd een goedgekeurd slot, ook als je fiets alleen thuis staat.": "价值几千欧元的公路车几乎总是放在屋里，这也是最好的做法。但实际上，它经常会在储物棚、走廊里或外墙边短暂停放——骑完车后、卸东西时、车库门开着时。偏偏就在这时被偷。一个已经挂好链条的锚具，只花您五秒钟。也请查看您的保单：单独的自行车保险几乎总是要求经认证的锁，即使自行车只停在家里。",
- "Een schijfremslot voorkomt wegrijden, niet wegdragen. Pas als de ketting door een verankerd punt loopt, moet een dief de muur mee. InShared rekent €400 eigen risico in plaats van €200 als je scooter niet aan een in de grond verankerd voorwerp vastzat. Dat verschil is al twee keer de montage.": "碟刹锁能防止被推走，却防不了被抬走。只有链条穿过锚固点，小偷才得连墙一起搬走。如果踏板车没有锁在固定于地面的物体上，InShared 的免赔额为 €400，而不是 €200。这笔差额已经相当于两次安装费用。",
+ "Een schijfremslot voorkomt wegrijden, niet wegdragen. Pas als de ketting door een verankerd punt loopt, moet een dief de muur mee. InShared rekent €400 eigen risico in plaats van €200 als je scooter niet aan een in de grond verankerd voorwerp vastzat. Dat verschil is al net zoveel als de montage.": "碟刹锁能防止被推走，却防不了被抬走。只有链条穿过锚固点，小偷才得连墙一起搬走。如果踏板车没有锁在固定于地面的物体上，InShared 的免赔额为 €400，而不是 €200。这笔差额已经相当于安装费用。",
  "Een stadsfiets is zelden het doelwit van een georganiseerde dief, maar wel van de gelegenheidsdief met een kniptang.": "城市自行车很少成为团伙盗贼的目标，却常被带着断线钳、临时起意的小偷盯上。",
  "Een tweede anker kost minder, omdat we er toch staan. Met het tweede slot erbij komt er <b>{p} per maand</b> bij.": "第二个锚具更便宜，因为我们反正已经在现场。加上第二把锁，每月增加 <b>{p}</b>。",
  "Een tweede anker kost minder, omdat we er toch staan. Zonder slot komt er <b>{p} per maand</b> bij.": "第二个锚具更便宜，因为我们反正已经在现场。不加锁，每月增加 <b>{p}</b>。",
