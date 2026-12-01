@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Campagne | Muurslot</title>
+<style>
+body{font:17px/1.5 system-ui,sans-serif;max-width:42rem;margin:2rem auto;padding:0 1rem;color:#1c1c1c}
+h1{font-size:1.4rem} fieldset{border:1px solid #ccc;border-radius:8px;margin:1rem 0;padding:1rem}
+legend{font-weight:600;padding:0 .4rem} input,select,button{font:inherit;padding:.5rem .7rem;margin:.2rem 0}
+button{cursor:pointer} pre{background:#f4f4f4;padding:.8rem;border-radius:8px;white-space:pre-wrap;word-break:break-word}
+</style>
+</head>
+<body>
+<h1>Campagne fietszaken</h1>
+<p>Alleen voor intern gebruik. Er gaat niets weg zonder dat je eerst laadt, dan goedkeurt, dan zelf op versturen drukt.</p>
+
+<fieldset><legend>Code</legend>
+<input id="code" type="password" autocomplete="off" placeholder="Campagnecode">
+</fieldset>
+
+<fieldset><legend>1. Lijst laden</legend>
+<p>Kies het bestand conceptmails.csv. Wie al in de lijst staat wordt niet dubbel toegevoegd, en wie zich afmeldde blijft afgemeld.</p>
+<input id="bestand" type="file" accept=".csv,text/csv"><br>
+<button id="laden">Laad lijst</button>
+</fieldset>
+
+<fieldset><legend>2. Proefmail</legend>
+<p>Stuurt de eerste mail naar info@muurslot.com, niet naar de winkel. Zo zie je precies hoe een mail eruitziet.</p>
+<button id="proef">Stuur proefmail naar mezelf</button>
+</fieldset>
+
+<fieldset><legend>3. Goedkeuren</legend>
+<p>Pas na goedkeuren mogen mails worden verstuurd. Doe dit alleen als je de teksten hebt gelezen.</p>
+<select id="regio"><option value="">Alle regio's</option></select>
+<button id="goed">Goedkeuren</button>
+</fieldset>
+
+<fieldset><legend>4. Versturen</legend>
+<p>Verstuurt de volgende goedgekeurde mails, hoogstens het dagmaximum per 24 uur.</p>
+<input id="aantal" type="number" min="1" max="50" value="5" style="width:5rem"> mails
+<button id="verstuur">Verstuur nu</button>
+</fieldset>
+
+<button id="status">Toon stand</button>
+<pre id="uit">Nog niets gedaan.</pre>
+
+<script>
+var $ = function(id){ return document.getElementById(id); };
+function toon(t){ $('uit').textContent = typeof t === 'string' ? t : JSON.stringify(t, null, 2); }
+function post(body){
+  return fetch('/api/campagne', {method: 'POST', headers: {'content-type': 'application/json', 'x-campagne-code': $('code').value.trim()}, body: JSON.stringify(body)})
+    .then(function(r){ return r.json().then(function(j){ return r.ok ? j : Promise.reject(j); }); });
+}
+function doe(body){ toon('Bezig...'); return post(body).then(toon, function(e){ toon('Mislukt: ' + JSON.stringify(e)); }); }
+
+// leest csv met aanhalingstekens en regels binnen een veld
+function csv(t){
+  var rijen = [], r = [], v = '', q = false;
+  for (var i = 0; i < t.length; i++){
+    var c = t[i];
+    if (q){ if (c === '"'){ if (t[i+1] === '"'){ v += '"'; i++; } else q = false; } else v += c; }
+    else if (c === '"') q = true;
+    else if (c === ','){ r.push(v); v = ''; }
+    else if (c === '\n' || c === '\r'){ if (c === '\r' && t[i+1] === '\n') i++; r.push(v); rijen.push(r); r = []; v = ''; }
+    else v += c;
+  }
+  if (v || r.length){ r.push(v); rijen.push(r); }
+  return rijen;
+}
+
+$('laden').onclick = function(){
+  var f = $('bestand').files[0];
+  if (!f){ toon('Kies eerst het bestand.'); return; }
+  f.text().then(function(t){
+    var rijen = csv(t.replace(/^﻿/, '')), kop = rijen.shift().map(function(x){ return x.trim().toLowerCase(); });
+    var lijst = rijen.filter(function(r){ return r.length >= kop.length; }).map(function(r){
+      var o = {}; kop.forEach(function(k, i){ o[k] = r[i]; }); return o;
+    });
+    var regios = {}; lijst.forEach(function(x){ if (x.regio) regios[x.regio] = 1; });
+    var s = $('regio'); s.length = 1;
+    Object.keys(regios).forEach(function(n){ var o = document.createElement('option'); o.value = o.textContent = n; s.appendChild(o); });
+    return doe({actie: 'laden', rijen: lijst});
+  });
+};
+$('status').onclick = function(){ doe({actie: 'status'}); };
+$('proef').onclick = function(){ doe({actie: 'proef'}); };
+$('goed').onclick = function(){
+  var r = $('regio').value;
+  doe(r ? {actie: 'goedkeuren', regio: r} : {actie: 'goedkeuren', alle: true});
+};
+$('verstuur').onclick = function(){ doe({actie: 'verstuur', aantal: parseInt($('aantal').value, 10) || 1}); };
+</script>
+</body>
+</html>
