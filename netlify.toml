@@ -1,6 +1,11 @@
 [functions]
   directory = "netlify/functions"
 
+# De bevestigingsmail stuurt de huurovereenkomst alleen mee als het onze eigen tekst is.
+# Daarvoor leest die functie de teksten van de site zelf.
+[functions.submission-created]
+  included_files = ["js/gedeeld.js", "js/taal/*.js"]
+
 # Foto's en filmpjes: een bezoeker die terugkomt hoeft ze niet opnieuw te laden.
 # De tijden zijn kort gehouden omdat dezelfde bestandsnaam soms een nieuw filmpje krijgt.
 [[headers]]
@@ -43,6 +48,19 @@
 # De map talen bevat het bouwscript en de woordenlijsten; die horen niet online te staan.
 [[redirects]]
   from = "/talen/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+# Het pakketbestand is er alleen voor de bezoekersteller (netlify/functions/teller.mjs); ook dat hoort niet online.
+[[redirects]]
+  from = "/package.json"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/package-lock.json"
   to = "/404.html"
   status = 404
   force = true

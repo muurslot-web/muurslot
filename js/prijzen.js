@@ -3,11 +3,24 @@
    Alles wat je kunt aanpassen staat in dit ene blok.
    min / rec = ART-klasse (1 t/m 5). prijs = kettingslot in euro's.
 ------------------------------------------------------------------ */
-var MONTAGE = 99.95;
-var MONTAGE_2 = 69.95;
+var MONTAGE = 199.95;
+var MONTAGE_2 = 69.95;     // tweede anker in hetzelfde bezoek
+
+/* Fietsenmakers. Met de code van zijn fietsenmaker krijgt de klant FIETSENMAKER_KORTING van het eerste anker af,
+   en de fietsenmaker krijgt per montage FIETSENMAKER_VERGOEDING. Een nieuwe fietsenmaker: zet hier een regel bij.
+   De code is ook zijn link: muurslot.com/?ref=fietsmannetje vult de code vanzelf in. Hoofdletters maken niet uit. */
+var FIETSENMAKER_KORTING    = 25;
+var FIETSENMAKER_VERGOEDING = 50;
+var FIETSENMAKERS = {
+  'FIETSMANNETJE': 'Het Fietsmannetje',
+  'PROFILE':       'Profile'
+};
+function fietsenmakerBij(code){
+  code = String(code || '').trim().toUpperCase();
+  return FIETSENMAKERS.hasOwnProperty(code) ? {code: code, naam: FIETSENMAKERS[code]} : null;
+}
 var HUUR_OPHALEN = 25;   // eenmalig bij opzeggen, voor het ophalen van anker en slot
 var HUUR_OPSLAG  = 1.15; // huurprijs: totaal / 36 maanden, x 1,15. Montage gratis.
-   // tweede anker in hetzelfde bezoek
 
 /* Alle sloten op één plek. Pas hier je prijzen aan. */
 var SLOTEN = [
@@ -76,7 +89,7 @@ var VOERTUIGEN = [
             {id:'geen', tag:'Ik heb zelf al een ketting'}],
     lede:'Twee man tillen een scooter zo een bus in. Een schijfremslot houdt hem hooguit tegen op eigen wielen.',
     locknote:'ART-3 is het minimum, maar bij nieuwere scooters vragen verzekeraars regelmatig ART-4. Vraag het na voordat je koopt.',
-    why:'Een schijfremslot voorkomt wegrijden, niet wegdragen. Pas als de ketting door een verankerd punt loopt, moet een dief de muur mee. InShared rekent €400 eigen risico in plaats van €200 als je scooter niet aan een in de grond verankerd voorwerp vastzat. Dat verschil is al twee keer de montage.'
+    why:'Een schijfremslot voorkomt wegrijden, niet wegdragen. Pas als de ketting door een verankerd punt loopt, moet een dief de muur mee. InShared rekent €400 eigen risico in plaats van €200 als je scooter niet aan een in de grond verankerd voorwerp vastzat. Dat verschil is al net zoveel als de montage.'
   },
   {
     id:'boot', naam:'Boot', label:'een boot',

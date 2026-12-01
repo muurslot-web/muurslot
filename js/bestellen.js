@@ -22,6 +22,22 @@ var bijBestellen = false;
 var MATEN = [5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
 var maatM = 20;
 
+/* ---------- code van de fietsenmaker ----------
+   Een geldige code (zie FIETSENMAKERS in prijzen.js) haalt FIETSENMAKER_KORTING van het eerste anker af.
+   Komt de klant binnen via de link van zijn fietsenmaker (?ref=...), dan staat de code er al. */
+var fietsenmaker = null;
+function kortingCt(){ return fietsenmaker ? ct(FIETSENMAKER_KORTING) : 0; }
+function zetCode(waarde){
+  fietsenmaker = fietsenmakerBij(waarde);
+  var msg = byId('code-msg');
+  if(msg){
+    msg.textContent = fietsenmaker
+      ? tv('Code van {naam}: {p} voordeel.', {naam: fietsenmaker.naam, p: euro(FIETSENMAKER_KORTING)})
+      : (String(waarde || '').trim() ? t('Deze code kennen we niet. Vraag hem even na bij je fietsenmaker.') : '');
+    msg.classList.toggle('ok', !!fietsenmaker);
+  }
+}
+
 function zetMaat(m){
   maatM = m;
   var sl = slotById('maat');
@@ -232,6 +248,10 @@ function verzamel(){
     slot:     gekozenSlot && gekozenSlot.prijs
               ? slotNaam(gekozenSlot, true) + ' — ' + euro(gekozenSlot.prijs) : 'geen',
     totaal:   euro(totaal()),
+    fietsenmaker: fietsenmaker
+              ? fietsenmaker.naam + ' (code ' + fietsenmaker.code + '): klant kreeg ' + euro(FIETSENMAKER_KORTING)
+                + ' korting, fietsenmaker krijgt ' + euro(FIETSENMAKER_VERGOEDING)
+              : 'geen',
     toestemming: (byId('ak-vw') && byId('ak-vw').checked)
               ? 'Klant verklaarde eigenaar te zijn of toestemming te hebben om in deze muur te laten boren.'
               : 'NIET verklaard',
@@ -246,16 +266,58 @@ function verzamel(){
     kruisje2: tweeAan ? PLEK[1].kruisTekst() : ''
   }; });
   d.taal = TAAL;
+  if(betaalwijze === 'huur'){
+    d.huurakkoord = (byId('ak-huur') && byId('ak-huur').checked)
+      ? 'Klant ging akkoord met de huurovereenkomst (versie ' + HUUR_VERSIE + ') en de maandelijkse afschrijving. Aangevinkt op '
+        + new Date().toLocaleString('nl-NL') + '.'
+      : 'NIET aangevinkt';
+    d.huurcontract = huurAlsTekst(DOCS_NL.ho, true);
+    if(TAAL !== 'nl') d.huurcontract_klant = huurAlsTekst(DOCS.ho, false);
+  }
+  /* bij huur is er geen totaal om te betalen; het maandbedrag staat bij Betaling, net als in de controle op de site */
   d.overzicht = [
     t('Voertuig') + DUBBELEPUNT + (huidig ? t(huidig.naam) : t('niet opgegeven')),
     t('Slot') + DUBBELEPUNT + slotKlant(gekozenSlot),
-    t('Totaal') + DUBBELEPUNT + euro(totaal()),
+    betaalwijze === 'huur' ? '' : t('Totaal') + DUBBELEPUNT + euro(totaal()),
     t('Betaling') + DUBBELEPUNT + betaalTekst()
-  ].join('\n');
+  ].filter(Boolean).join('\n');
   return d;
 }
 /* het slot zoals de klant het leest */
 function slotKlant(sl){ return sl && sl.prijs ? slotNaam(sl) + ' — ' + euro(sl.prijs) : t('geen'); }
+
+/* ---------- huurovereenkomst ----------
+   Vult de tekst uit DOCS.ho (gedeeld.js, per taal js/taal) in met deze bestelling.
+   nl = true geeft de Nederlandse, bindende tekst met Nederlandse bedragen; die gaat mee met de bestelling. */
+function veilig(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function huurInvullen(tekst, nl){
+  var T = nl ? function(s){ return s; } : t;
+  function invul(s, w){ s = T(s); for(var k in w) s = s.split('{' + k + '}').join(w[k]); return s; }
+  function bedrag(n){ return nl ? opNL(function(){ return euro(n); }) : euro(n); }
+  var nog = '[' + T('nog in te vullen') + ']';
+  var sloten = [gekozenSlot, tweeAan ? gekozenSlot2 : null]
+    .filter(function(sl){ return sl && sl.prijs; })
+    .map(function(sl){ return slotNaam(sl, nl); });
+  var adres = [byId('f-adres').value.trim(), byId('f-pc').value.trim()].filter(Boolean).join(', ');
+  var w = {
+    bedrijf: BEDRIJF.naam || nog, vestiging: BEDRIJF.adres || nog, kvk: BEDRIJF.kvk || nog, btw: BEDRIJF.btw || nog,
+    naam: byId('f-naam').value.trim() || nog, adres: adres || nog, email: byId('f-mail').value.trim() || nog,
+    ankers: T(tweeAan ? 'twee ART-4 muurankers' : 'één ART-4 muuranker'),
+    slotzin: sloten.length ? invul('met {slot}', {slot: sloten.join(' + ')}) : T('zonder slot'),
+    maand: bedrag(huurPm()), totaal36: bedrag(huurCt(totaalCt()) * 36 / 100), koop: bedrag(totaal()),
+    storno: HUUR_KOSTEN.storno || nog, herstel: HUUR_KOSTEN.herstel || nog, weghalen: HUUR_KOSTEN.weghalen || nog,
+    ophalen: bedrag(HUUR_OPHALEN), versie: HUUR_VERSIE
+  };
+  if(!HUUR_INDEXATIE) tekst = tekst.replace(/<span class="huur-index">[\s\S]*?<\/span>/g, '');
+  return tekst.replace(/\{(\w+)\}/g, function(m, k){ return Object.prototype.hasOwnProperty.call(w, k) ? veilig(w[k]) : m; });
+}
+window.vulHuur = function(tekst){ return huurInvullen(tekst, false); };
+/* de overeenkomst als gewone tekst, voor de bestelling en de bevestigingsmail */
+function huurAlsTekst(doc, nl){
+  var div = document.createElement('div');
+  div.innerHTML = huurInvullen(doc[1], nl).replace(/<\/p>/g, '</p>\n\n');
+  return (doc[0] + '\n\n' + div.textContent).replace(/\n{3,}/g, '\n\n').trim();
+}
 
 function mailLink(d){
   var regels = [
@@ -272,6 +334,7 @@ function mailLink(d){
     '',
     'Akkoord: '         + d.akkoord,
     'Toestemming muur: '+ d.toestemming,
+    d.huurakkoord ? 'Huurovereenkomst: ' + d.huurakkoord : '',
     'Plek 1: '          + d.plek,
     'Kruisje plek 1: '  + d.kruisje,
     '',
@@ -366,6 +429,11 @@ function herbereken(){
   byId('q-montnaam').textContent = t('Muuranker + montage');
   byId('q-twee-row').hidden = !tweeAan;
   byId('q-twee').textContent = bedrag(MONTAGE_2);
+  byId('q-code-row').hidden = !fietsenmaker;
+  if(fietsenmaker){
+    byId('q-codenaam').textContent = tv('Voordeel via {naam}', {naam: fietsenmaker.naam});
+    byId('q-code').textContent = isHuur ? t('in je maandbedrag') : '− ' + euro(FIETSENMAKER_KORTING);
+  }
   byId('q-lockname').textContent = slotNaam(sl);
   byId('q-lock').textContent = bedrag(sl.prijs);
   var toon2 = tweeAan && sl2.prijs > 0;
@@ -437,6 +505,7 @@ function vulRecap(){
   var huur = betaalwijze === 'huur';
   function pr(x){ return euro(x); }
   var h = regel(t(huur ? 'Muuranker' : 'Muuranker + montage') + (huidig ? ', ' + t(huidig.label) : ''), pr(MONTAGE));
+  if(fietsenmaker) h += regel(tv('Voordeel via {naam}', {naam: fietsenmaker.naam}), '− ' + pr(FIETSENMAKER_KORTING));
   if(sl.prijs) h += regel(slotNaam(sl), pr(sl.prijs));
   if(tweeAan){
     h += regel(t(huur ? 'Tweede muuranker' : 'Tweede muuranker + montage'), pr(MONTAGE_2));
@@ -460,7 +529,7 @@ function vulRecap(){
 function aantal(){ return tweeAan ? 2 : 1; }
 
 function totaalCt(){
-  return ct(MONTAGE) + slotCt(gekozenSlot)
+  return ct(MONTAGE) - kortingCt() + slotCt(gekozenSlot)
        + (tweeAan ? ct(MONTAGE_2) + slotCt(gekozenSlot2) : 0);
 }
 function totaal(){ return totaalCt() / 100; }
@@ -475,8 +544,8 @@ function plusTekst(c){
   if(!c) return huur ? tv('{p} p/m', {p: euro(0)}) : euro(0);
   return '+ ' + (huur ? tv('{p} p/m', {p: ctEuro(c)}) : ctEuro(c));
 }
-function eersteBasisCt(){ return ct(MONTAGE) + slotCt(gekozenSlot); }   /* eerste anker met zijn slot */
-function labelSlot(prijs){ return plusTekst(extraCt(ct(prijs), ct(MONTAGE))); }
+function eersteBasisCt(){ return ct(MONTAGE) - kortingCt() + slotCt(gekozenSlot); }   /* eerste anker met zijn slot */
+function labelSlot(prijs){ return plusTekst(extraCt(ct(prijs), ct(MONTAGE) - kortingCt())); }
 function tweedeAnkerCt(prijs2){ return extraCt(ct(MONTAGE_2) + ct(prijs2), eersteBasisCt()); }
 function labelTweedeAnker(prijs2){ return plusTekst(tweedeAnkerCt(prijs2)); }
 function labelTweedeSlot(prijs2){ return plusTekst(extraCt(ct(prijs2), eersteBasisCt() + ct(MONTAGE_2))); }
@@ -503,12 +572,16 @@ function vulCheck(){
     : '1';
   var r = [[t('Aantal ankers'), ankers], [t('Voertuig'), huidig ? t(huidig.naam) : t('niet opgegeven')],
            [t('Slot'), slotKlant(gekozenSlot)], [t('Betaling'), betaalTekst()],
+           [t('Code van je fietsenmaker'), fietsenmaker ? fietsenmaker.naam : t('geen')],
            [t('Naam'), d.naam], [t('Telefoon'), d.telefoon], [t('E-mail'), d.email],
            [t('Adres'), d.adres + ', ' + d.postcode],
            [t(tweeAan ? 'Plek 1' : 'Plek voor het anker'), plekTekst(PLEK[0]) + ' — ' + fotoTekst(PLEK[0])]];
   if(tweeAan) r.push([t('Plek 2'), plekTekst(PLEK[1]) + ' — ' + fotoTekst(PLEK[1])]);
   byId('check').innerHTML = r.map(function(x){
     return '<div><span>' + x[0] + '</span><b>' + x[1] + '</b></div>'; }).join('');
+  var huur = betaalwijze === 'huur';
+  byId('ak-huur-rij').hidden = !huur;
+  if(!huur) byId('ak-huur').checked = false;
   knoppen();
 }
 
@@ -717,12 +790,14 @@ byId('naar3').addEventListener('click', function(){
 
 byId('betaal').addEventListener('click', function(){
   if(!BESTELLEN_OPEN) return;   /* bestellen staat uit (zie gedeeld.js): er wordt niets verstuurd */
-  if(!byId('ak-start').checked || !byId('ak-vw').checked){
+  var mist = !byId('ak-start').checked ? 'ak-start' : !byId('ak-vw').checked ? 'ak-vw'
+    : (betaalwijze === 'huur' && !byId('ak-huur').checked) ? 'ak-huur' : '';
+  if(mist){
     byId('ak-err').hidden = false;
-    byId('ak-err').textContent = !byId('ak-start').checked
+    byId('ak-err').textContent = mist === 'ak-start'
       ? t('Zet nog even een vinkje bij de eerste regel. Zonder dat verzoek mogen we niet binnen veertien dagen komen monteren.')
-      : t('Zet nog even een vinkje bij de voorwaarden.');
-    (byId('ak-start').checked ? byId('ak-vw') : byId('ak-start')).focus();
+      : mist === 'ak-vw' ? t('Zet nog even een vinkje bij de voorwaarden.') : t('Zet nog even een vinkje bij de huurovereenkomst.');
+    byId(mist).focus();
     return;
   }
   byId('ak-err').hidden = true;
@@ -796,7 +871,8 @@ byId('betaal').addEventListener('click', function(){
 /* ---------- beeldcarrousel ---------- */
 var SLIDES = [
   { beeld: window.matchMedia('(min-width: 700px)').matches ? '/img/muuranker-gevel.jpg' : '/img/muuranker-gevel-800.jpg', pos:'center 42%',
-    kop:t('ART-4 muuranker, gemonteerd'), prijs:tv('{p} per maand', {p: euro(3.19)}), bij:tv('of {p} in één keer', {p: euro(MONTAGE)}) },
+    kop:t('ART-4 muuranker, gemonteerd'), prijs:tv('{p} per maand', {p: ctEuro(huurCt(ct(MONTAGE)))}),
+    bij:tv('{p} met de code van je fietsenmaker', {p: tv('{p} per maand', {p: ctEuro(huurCt(ct(MONTAGE - FIETSENMAKER_KORTING)))})}) },
   { beeld:'/img/kettingslot-door-anker.jpg',  pos:'center 55%',
     kop:t('Kettingslot door het anker'),  prijs:t('in je maandbedrag'), bij:t('ART-2 tot ART-5') },
   { beeld:'/img/anker-schuur-garage.jpg',   pos:'center 45%',
@@ -901,4 +977,55 @@ function toonAdvFilm(voertuig){
 (function(){
   var m = location.search.match(/[?&]voertuig=([a-z]+)/);
   if(m && VOERTUIGEN.some(function(v){ return v.id === m[1]; })) choose(m[1]);
+})();
+
+/* ---------- inschrijving zolang bestellen dicht is ----------
+   Op de plek van de bestelknop: naam, postcode en e-mail, met het voertuig dat de bezoeker koos.
+   Komt als mail binnen op info@muurslot.com (formulier 'inschrijving'). Op de site staat dat we alleen hierover mailen
+   en de gegevens hoogstens een jaar bewaren: wis deze mails en de lijst die je ervan maakt dus na een jaar. */
+(function(){
+  var knop = byId('ins-ok');
+  if(!knop || BESTELLEN_OPEN) return;
+  function fout(tekst){ var f = byId('ins-fout'); f.textContent = tekst; f.hidden = !tekst; }
+  function verstuur(){
+    var naam = byId('ins-naam').value.trim(), mail = byId('ins-mail').value.trim();
+    var pc = byId('ins-pc').value.toUpperCase().replace(/\s+/g, '');
+    if(!naam || !/^[1-9][0-9]{3}[A-Z]{2}$/.test(pc) || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){
+      fout(t('Vul je naam, een postcode zoals 1234 AB en een geldig e-mailadres in.'));
+      return;
+    }
+    fout('');
+    pc = pc.slice(0, 4) + ' ' + pc.slice(4);
+    knop.disabled = true;
+    var velden = {'form-name': 'inschrijving', 'bot-field': byId('ins-leeg').value, naam: naam, postcode: pc, email: mail,
+      voertuig: huidig ? huidig.naam : '', taal: TAAL};
+    fetch(FORM_ENDPOINT || '/', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded', 'Accept': 'application/json'},
+      body: new URLSearchParams(velden).toString()})
+      .then(function(r){
+        if(!r.ok) throw 0;
+        byId('ins-velden').hidden = true;
+        byId('ins-knop-rij').hidden = true;
+        var k = byId('ins-klaar');
+        k.textContent = tv('Dank je, {naam}. Je hoort het als eerste als we in de buurt van {postcode} monteren.', {naam: naam, postcode: pc});
+        k.hidden = false;
+      })
+      .catch(function(){
+        knop.disabled = false;
+        fout(tv('Het versturen is niet gelukt. Probeer het zo nog eens, of mail naar {mail}.', {mail: ONS_MAILADRES}));
+      });
+  }
+  knop.addEventListener('click', verstuur);
+  ['ins-naam', 'ins-pc', 'ins-mail'].forEach(function(id){
+    byId(id).addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); verstuur(); } });
+    byId(id).addEventListener('input', function(){ fout(''); });
+  });
+})();
+
+/* code van de fietsenmaker: invullen via de link, en meerekenen zodra de klant typt */
+(function(){
+  var veld = byId('f-code');
+  if(!veld) return;
+  var m = location.search.match(/[?&]ref=([\w-]+)/);
+  if(m && fietsenmakerBij(m[1])){ veld.value = fietsenmakerBij(m[1]).code; zetCode(veld.value); herbereken(); }
+  veld.addEventListener('input', function(){ zetCode(veld.value); herbereken(); vulRecap(); });
 })();

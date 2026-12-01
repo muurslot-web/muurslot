@@ -1,7 +1,12 @@
 /* Woordenlijst voor de scripts in het Chinees. Nederlandse tekst -> vertaling.
    Gemaakt met talen/bouw.py-hulpmiddelen; ontbreekt een tekst, dan toont de site het Nederlands.
-   VERTALING_DOCS: voorwaarden, privacy, retour en herroepen in deze taal. */
+   VERTALING_DOCS: voorwaarden, privacy, retour, herroepen en de huurovereenkomst in deze taal. */
 window.VERTALING = {
+ "Code van {naam}: {p} voordeel.": "{naam} 的优惠码：优惠 {p}。",
+ "Deze code kennen we niet. Vraag hem even na bij je fietsenmaker.": "无法识别此优惠码，请向您的自行车店核实。",
+ "Voordeel via {naam}": "通过 {naam} 的优惠",
+ "Code van je fietsenmaker": "自行车店优惠码",
+ "{p} met de code van je fietsenmaker": "使用自行车店优惠码：{p}",
  "2 (tweede anker {p}, slot {slot})": "2（第二个锚具 {p}，{slot}）",
  "5 tot 100 m": "5 至 100 米",
  "<b>Het versturen is niet gelukt.</b>Je gegevens staan nog hier. Probeer het over een paar minuten nog eens. Lukt het dan weer niet, <a href=\"{link}\">mail de opdracht</a>.": "<b>发送失败。</b>您填写的信息仍保留在这里。请过几分钟再试。如果仍然失败，请<a href=\"{link}\">通过电子邮件发送订单</a>。",
@@ -20,7 +25,7 @@ window.VERTALING = {
  "Als er iets duurs tussen staat": "如果有贵重物品",
  "Bakfiets": "货运自行车",
  "Bakfiets. Genoeg lengte om er echt omheen te komen.": "货运自行车。长度足够真正绕一圈。",
- "Bedankt. Zet {bon} op de bon van {klant}. Wij nemen binnen een werkdag contact op om de plek af te stemmen en de montagedag in te plannen. Daarna sturen we jou een factuur van {factuur}, je commissie van {commissie} is er dan al vanaf.": "谢谢。请在 {klant} 的小票上计入 {bon}。我们会在一个工作日内联系客户，确认位置并安排安装日期。之后我们会向您开具 {factuur} 的发票，您的佣金 {commissie} 已经扣除。",
+ "Bedankt. Zet {bon} op de bon van {klant}. Wij nemen binnen een werkdag contact op om de plek af te stemmen en de montagedag in te plannen. Daarna sturen we jou een factuur van {factuur}, je vergoeding van {commissie} is er dan al vanaf.": "谢谢。请在 {klant} 的小票上计入 {bon}。我们会在一个工作日内联系客户，确认位置并安排安装日期。之后我们会向您开具 {factuur} 的发票，您的报酬 {commissie} 已经扣除。",
  "Bekijk de prijs": "查看价格",
  "Bekijk het filmpje: {wat}": "观看视频：{wat}",
  "Bestellen met betalingsverplichting": "提交订单（需付款）",
@@ -43,7 +48,7 @@ window.VERTALING = {
  "Een caravan wordt niet opgetild maar aangekoppeld en weggereden. Daar helpt een anker pas tegen als er een zware ketting doorheen loopt.": "房车不会被抬走，而是被挂上车开走。只有穿过一条粗链条，锚具才能起作用。",
  "Een e-bike kost al gauw drie mille en is daarmee interessant genoeg om gericht op af te komen.": "一辆电动自行车动辄三千欧元，足以让小偷专门盯上。",
  "Een racefiets van een paar duizend euro wordt bijna altijd binnen gezet, en dat is ook het beste. Maar in de praktijk staat hij regelmatig even in de schuur, in de gang of tegen de gevel — na een rit, tijdens het uitladen, als de garage openstaat. Precies dan is hij weg. Een anker met een ketting die er al aan hangt kost je vijf seconden. Check ook je polis: een losse fietsverzekering eist vrijwel altijd een goedgekeurd slot, ook als je fiets alleen thuis staat.": "价值几千欧元的公路车几乎总是放在屋里，这也是最好的做法。但实际上，它经常会在储物棚、走廊里或外墙边短暂停放——骑完车后、卸东西时、车库门开着时。偏偏就在这时被偷。一个已经挂好链条的锚具，只花您五秒钟。也请查看您的保单：单独的自行车保险几乎总是要求经认证的锁，即使自行车只停在家里。",
- "Een schijfremslot voorkomt wegrijden, niet wegdragen. Pas als de ketting door een verankerd punt loopt, moet een dief de muur mee. InShared rekent €400 eigen risico in plaats van €200 als je scooter niet aan een in de grond verankerd voorwerp vastzat. Dat verschil is al twee keer de montage.": "碟刹锁能防止被推走，却防不了被抬走。只有链条穿过锚固点，小偷才得连墙一起搬走。如果踏板车没有锁在固定于地面的物体上，InShared 的免赔额为 €400，而不是 €200。这笔差额已经相当于两次安装费用。",
+ "Een schijfremslot voorkomt wegrijden, niet wegdragen. Pas als de ketting door een verankerd punt loopt, moet een dief de muur mee. InShared rekent €400 eigen risico in plaats van €200 als je scooter niet aan een in de grond verankerd voorwerp vastzat. Dat verschil is al net zoveel als de montage.": "碟刹锁能防止被推走，却防不了被抬走。只有链条穿过锚固点，小偷才得连墙一起搬走。如果踏板车没有锁在固定于地面的物体上，InShared 的免赔额为 €400，而不是 €200。这笔差额已经相当于安装费用。",
  "Een stadsfiets is zelden het doelwit van een georganiseerde dief, maar wel van de gelegenheidsdief met een kniptang.": "城市自行车很少成为团伙盗贼的目标，却常被带着断线钳、临时起意的小偷盯上。",
  "Een tweede anker kost minder, omdat we er toch staan. Met het tweede slot erbij komt er <b>{p} per maand</b> bij.": "第二个锚具更便宜，因为我们反正已经在现场。加上第二把锁，每月增加 <b>{p}</b>。",
  "Een tweede anker kost minder, omdat we er toch staan. Zonder slot komt er <b>{p} per maand</b> bij.": "第二个锚具更便宜，因为我们反正已经在现场。不加锁，每月增加 <b>{p}</b>。",
@@ -197,16 +202,25 @@ window.VERTALING = {
  "{p} per maand": "每月 {p}",
  "{slot}, tweede anker": "{slot}，第二个锚具",
  "{voertuig} met {slot}": "{voertuig}，配{slot}",
- "{voertuig}, alleen montage": "{voertuig}，仅安装"
+ "{voertuig}, alleen montage": "{voertuig}，仅安装",
+ "Vul je naam, een postcode zoals 1234 AB en een geldig e-mailadres in.": "请填写您的姓名、邮政编码（例如 1234 AB）和有效的电子邮箱。",
+ "Het versturen is niet gelukt. Probeer het zo nog eens, of mail naar {mail}.": "发送失败。请稍后再试，或发邮件至 {mail}。",
+ "Dank je, {naam}. Je hoort het als eerste als we in de buurt van {postcode} monteren.": "谢谢，{naam}。我们到 {postcode} 附近安装时，会第一时间通知您。",
+ "nog in te vullen": "待填写",
+ "twee ART-4 muurankers": "两个 ART-4 墙锚",
+ "één ART-4 muuranker": "一个 ART-4 墙锚",
+ "met {slot}": "，配{slot}",
+ "zonder slot": "，不含锁",
+ "Zet nog even een vinkje bij de huurovereenkomst.": "请勾选同意租赁合同。"
 };
 window.VERTALING_DOCS = {
  "vw": [
   "一般条款",
-  "<p><i>本译文仅供参考，具有法律约束力的是荷兰语文本。</i></p><p><b>我们是谁。</b>Muurslot，Sassenheim，info@muurslot.com。</p><p><b>我们做什么。</b>我们在您指定的位置供货并安装 ART-4 墙锚，并销售链条锁和钢缆锁。锚具和锁可以购买，也可以租用。所有价格均含增值税。</p><p><b>付款。</b>下单后，您会通过电子邮件收到付款链接。您可以从三种方式中选择。<b>一次性付款</b>：使用 iDEAL；安装完成后，锚具归您所有。<b>通过 in3 分三期付款</b>：先付第一部分，其余在 30 天和 60 天后支付。为此您需与负责处理付款的 in3 签订协议。<b>租用</b>：安装免费；您通过自动扣款每月支付固定金额，从第一个月开始。月付金额会在您的订单中注明。</p><p><b>租用。</b>租期至少 36 个月，之后无限期延续，可按月取消，须提前一个月通知。锚具和锁始终归 Muurslot 所有，您不能买断。如果您取消租约，我们会上门拆回锚具和锁，为此一次性收取 €25。如果您搬家，租约可以转让给新住户。如果某月租金未付，我们会先按法律规定发送提醒并给予十四天期限，之后才收取催收费用。</p><p><b>退款。</b>如果锚具无法装在您指定的位置，或者您在安装前撤销合同，我们会在十四天内全额退款。</p><p><b>施工。</b>我们会在现场确定基材所需的固定方式（机械锚固或化学锚固），不额外收费。安装日期会事先与您约定。您无需在家。如果您指定位置的基材不适合安装，我们不会安装，并全额退款。</p><p><b>管线。</b>位置由您指定，您也最了解自己的房子。请在下单时告知这面墙里是否有水管、燃气管或电线。我们没有探测设备，只能依据您提供的信息和现场可见的情况。</p><p><b>钻孔许可。</b>我们按您指定的位置安装。下单即表示您声明自己是这面墙或地面的产权人，或已获得房东或业主委员会的同意。我们不会询问，也不会核实。如果事后发现您并未获得同意，由此产生的后果以及拆除或修复的费用由您承担。如果您是租房住，或住在有业主委员会的公寓里，请事先办妥。通常发一封邮件就够了。</p><p><b>法定保证。</b>您有权获得符合合理预期的产品。无论本条款如何规定，您始终享有这项权利。</p><p><b>投诉。</b>请发邮件至 info@muurslot.com。我们会在十四天内答复。如果双方无法达成一致，您可以将投诉提交法院。</p>"
+  "<p><i>本译文仅供参考，具有法律约束力的是荷兰语文本。</i></p><p><b>我们是谁。</b>Muurslot，Sassenheim，info@muurslot.com。</p><p><b>我们做什么。</b>我们在您指定的位置供货并安装 ART-4 墙锚，并销售链条锁和钢缆锁。锚具和锁可以购买，也可以租用。所有价格均含增值税。</p><p><b>付款。</b>下单后，您会通过电子邮件收到付款链接。您可以从三种方式中选择。<b>一次性付款</b>：使用 iDEAL；安装完成后，锚具归您所有。<b>通过 in3 分三期付款</b>：先付第一部分，其余在 30 天和 60 天后支付。为此您需与负责处理付款的 in3 签订协议。<b>租用</b>：安装免费；您通过自动扣款每月支付固定金额，从第一个月开始。月付金额会在您的订单中注明。</p><p><b>租用。</b>租期至少 36 个月，之后无限期延续，可按月取消，须提前一个月通知。锚具和锁始终归 Muurslot 所有，您不能买断。如果您取消租约，我们会上门拆回锚具和锁，为此一次性收取 €25。如果您搬家，租约可以转让给新住户。如果某月租金未付，我们会先按法律规定发送提醒并给予十四天期限，之后才收取催收费用。如果您选择租用，下单时显示的租赁合同同样适用；如有不一致，以租赁合同为准。</p><p><b>退款。</b>如果锚具无法装在您指定的位置，或者您在安装前撤销合同，我们会在十四天内全额退款。</p><p><b>施工。</b>我们会在现场确定基材所需的固定方式（机械锚固或化学锚固），不额外收费。安装日期会事先与您约定。您无需在家。如果您指定位置的基材不适合安装，我们不会安装，并全额退款。</p><p><b>管线。</b>位置由您指定，您也最了解自己的房子。请在下单时告知这面墙里是否有水管、燃气管或电线。我们没有探测设备，只能依据您提供的信息和现场可见的情况。</p><p><b>钻孔许可。</b>我们按您指定的位置安装。下单即表示您声明自己是这面墙或地面的产权人，或已获得房东或业主委员会的同意。我们不会询问，也不会核实。如果事后发现您并未获得同意，由此产生的后果以及拆除或修复的费用由您承担。如果您是租房住，或住在有业主委员会的公寓里，请事先办妥。通常发一封邮件就够了。</p><p><b>法定保证。</b>您有权获得符合合理预期的产品。无论本条款如何规定，您始终享有这项权利。</p><p><b>投诉。</b>请发邮件至 info@muurslot.com。我们会在十四天内答复。如果双方无法达成一致，您可以将投诉提交法院。</p>"
  ],
  "pv": [
   "隐私声明",
-  "<p><i>本译文仅供参考，具有法律约束力的是荷兰语文本。</i></p><p><b>我们保存哪些信息。</b>您的姓名、电话号码、电子邮箱和地址。如果您一并发送了照片，还包括一张您外墙的照片，上面用叉标出了锚具的安装位置。</p><p><b>为什么。</b>为了完成订单并处理您的付款。没有这些信息，我们就不知道该去哪里。</p><p><b>关于那张照片。</b>照片上能看出您的自行车今后锁在哪里，这属于敏感信息。我们只用它来确定安装位置，并最迟在安装完成三个月后删除。</p><p><b>合作方。</b>有几家服务商受我们委托处理数据。Netlify 托管本网站，并保存在此提交的订单及您发送的照片。Resend 负责发送我们的电子邮件，例如订单确认。付款方面，我们与 Mollie 合作；如果您分三期付款，还会与 in3 合作。Netlify 和 Resend 是加入了“欧美数据隐私框架”（EU-US Data Privacy Framework）的美国公司，该框架允许数据合法地从欧洲传输到美国。除此之外，我们不会向他人提供您的信息，除非法律要求。</p><p><b>保存多久。</b>您的发票信息我们保存七年，因为荷兰税务局有此要求。如果您租用锚具，在租期内我们会保存您的地址。其余信息会更早删除。</p><p><b>您的权利。</b>您可以查询我们保存了您的哪些信息，并要求更正或删除。请发邮件至 info@muurslot.com，我们会在一个月内答复。如果问题未能解决，您可以向荷兰个人数据管理局（Autoriteit Persoonsgegevens）投诉。</p><p><b>Cookie。</b>本网站不使用 Cookie，也不追踪您的行为。</p>"
+  "<p><i>本译文仅供参考，具有法律约束力的是荷兰语文本。</i></p><p><b>我们保存哪些信息。</b>您的姓名、电话号码、电子邮箱和地址。如果您一并发送了照片，还包括一张您外墙的照片，上面用叉标出了锚具的安装位置。</p><p><b>为什么。</b>为了完成订单并处理您的付款。没有这些信息，我们就不知道该去哪里。</p><p><b>关于那张照片。</b>照片上能看出您的自行车今后锁在哪里，这属于敏感信息。我们只用它来确定安装位置，并最迟在安装完成三个月后删除。</p><p><b>登记。</b>如果您登记以便在我们到您附近安装时收到通知，我们会在 Netlify 保存您的姓名、邮政编码、车辆和电子邮箱。我们只会就此给您发邮件，并最迟在您登记一年后删除这些信息。</p><p><b>合作方。</b>有几家服务商受我们委托处理数据。Netlify 托管本网站，并保存在此提交的订单及您发送的照片。Resend 负责发送我们的电子邮件，例如订单确认。付款方面，我们与 Mollie 合作；如果您分三期付款，还会与 in3 合作。Netlify 和 Resend 是加入了“欧美数据隐私框架”（EU-US Data Privacy Framework）的美国公司，该框架允许数据合法地从欧洲传输到美国。除此之外，我们不会向他人提供您的信息，除非法律要求。</p><p><b>保存多久。</b>您的发票信息我们保存七年，因为荷兰税务局有此要求。如果您租用锚具，在租期内我们会保存您的地址。其余信息会更早删除。</p><p><b>您的权利。</b>您可以查询我们保存了您的哪些信息，并要求更正或删除。请发邮件至 info@muurslot.com，我们会在一个月内答复。如果问题未能解决，您可以向荷兰个人数据管理局（Autoriteit Persoonsgegevens）投诉。</p><p><b>Cookie 与访问统计。</b>本网站不使用 Cookie。不过，我们会统计页面和视频的浏览次数、访客从哪里来（例如 Google 或传单）、使用哪种语言，以及使用的是手机、平板电脑还是电脑。我们不会保存 IP 地址，也不会保存任何能识别您身份的信息。这些统计数据存放在为本网站提供托管服务的 Netlify。</p>"
  ],
  "hr": [
   "退货与冷静期",
@@ -215,5 +229,9 @@ window.VERTALING_DOCS = {
  "hf": [
   "撤销合同",
   "<p>您可以在十四天内无理由撤销合同。请填写涉及的订单并确认。您会通过电子邮件收到回执，并在十四天内收到退款。</p><div class=\"hf\"><label for=\"hf-naam\">您的姓名</label><input id=\"hf-naam\" autocomplete=\"name\"><label for=\"hf-wat\">哪一笔订单</label><input id=\"hf-wat\" placeholder=\"订单号，或下单日期和地址\"><label for=\"hf-mail\">接收确认的电子邮箱</label><input id=\"hf-mail\" type=\"email\" autocomplete=\"email\"><p class=\"ak-err\" id=\"hf-err\" hidden></p><button type=\"button\" class=\"btn\" id=\"hf-ok\">确认撤销</button></div><div class=\"done\" id=\"hf-klaar\" role=\"status\"></div><p class=\"hint\">更想用邮件？请把您的姓名、地址和订单号发送至 <b>info@muurslot.com</b>，并写上这句话：<i>“我撤销该合同。”</i></p>"
+ ],
+ "ho": [
+  "租赁合同",
+  "<p><i>本译文仅供参考，具有法律约束力的是荷兰语文本。</i></p><p><b>双方。</b>{bedrijf}，地址 {vestiging}，荷兰商会注册号 {kvk}，增值税号 {btw}，以下简称 Muurslot；以及 {naam}，{adres}，{email}，以下简称承租人。</p><p><b>1. 租赁内容。</b>Muurslot 在 {adres} 安装{ankers}{slotzin}，并将其出租给承租人。安装、上门费用以及供保险公司使用的带日期照片报告均已包含在内。</p><p><b>2. 归属。</b>锚具和锁始终归 Muurslot 所有。您永远不会成为所有人，也无权购买。</p><p><b>3. 价格与付款。</b>租金为每月 {maand}，含增值税。第一个月的租金在签约时通过 iDEAL 支付。您由此授权 Muurslot 在之后每个月扣取该金额（SEPA 自动扣款）。每次扣款前至少五天，您会收到通知。如果您将一笔正确的扣款退回，须支付由此给我们造成的费用：每次 {storno}。<span class=\"huur-index\">租金每年 1 月 1 日按荷兰统计局（CBS）的消费者价格指数上调，首次上调在租期满一年后。</span></p><p><b>4. 租期与解约。</b>租期至少 36 个月，合计 {totaal36}。这是您自己的选择：除了租用，您也可以一次性以 {koop} 购买。不能提前解约：如果您解约，租约仍将持续到 36 个月期满，在此之前您每月照常付款。期满后租约按月延续，解约须提前一个月通知。解约请发邮件至 info@muurslot.com。</p><p><b>5. 冷静期。</b>您有十四天冷静期。如果您明确要求我们在此期间内安装，之后又撤销，您只需支付锚具已安装那几天的租金。</p><p><b>6. 安装位置。</b>您声明您是该墙面或地面的所有人，或已获得所有人的许可。如果锚具无法安装在所选位置，我们不会安装，并退还您的款项。</p><p><b>7. 使用与损坏。</b>您应按用途使用锚具和锁。因使用不当造成的损坏，无论是您本人还是您允许进入的人造成的，均由您承担。因盗窃未遂造成的损坏，我们每次收取 {herstel} 进行修复。如果锚具因我们的安装而松动，我们免费修复。</p><p><b>8. 搬家或出售。</b>如果您搬家或出售房屋，新住户可以签字接手租约。如果新住户不接手，您的租约将持续到 36 个月期满。您不得自行拆除锚具，也不得让他人拆除。如果仍然发生拆除，租约继续有效，且您须为锚具和锁支付 {weghalen}。</p><p><b>9. 结束。</b>租约结束后，我们会上门拆回锚具和锁，费用为 {ophalen}，由您承担。如果您不给我们进入的机会，租约将持续到我们拆回为止。</p><p><b>10. 未付款。</b>如果扣款失败，您会收到一个付款链接。如果您在催告后十四天内仍未付款，我们会将该债权交给法院执达员或催收机构处理，法定催收费用和法定利息由您承担。拖欠满两个月后，Muurslot 有权解除租约。届时您须支付拖欠的租金、{ophalen} 的拆回费用，以及因租约终止造成的损失：即到 36 个月期满前我们损失的租金，减去我们因此节省的费用。</p><p><b>11. 责任。</b>Muurslot 仅对我们在安装时造成的损坏负责，赔偿以我们的保险为此支付的金额为限，故意或重大过失除外。如果您的车辆仍然被盗，我们不承担责任：锚具让盗窃更难，但并非不可能。</p><p><b>12. 转让。</b>Muurslot 可以将其对您的债权转让给他人，例如法院执达员或催收机构。</p><p><b>13. 条款与法律。</b>一般条款和隐私声明是本合同的组成部分；如有不一致，以本合同为准。适用荷兰法律。</p><p><b>同意。</b>您在下单时勾选租用的方框，即表示同意。之后您会通过电子邮件收到本合同。版本日期：{versie}。</p>"
  ]
 };
