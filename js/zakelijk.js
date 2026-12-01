@@ -2,7 +2,7 @@
 /* ---------- dealers ----------
    Geen wachtwoord: met een dealercode kun je alleen wérk aanmelden, niets ophalen.
    Groei je naar tientallen dealers, dan wil je hier wel echte accounts. */
-var DEALER_COMMISSIE = 0.20;   // 20% van het totaal; pas dit aan als je een ander percentage afspreekt
+/* Met de code van de fietsenmaker: de klant krijgt FIETSENMAKER_KORTING, de fietsenmaker per montage FIETSENMAKER_VERGOEDING (prijzen.js). */
 
 var dsel  = byId('d-voertuig');
 var dslot = byId('d-slot');
@@ -17,11 +17,10 @@ dslot.value = 'k180';
 
 function dealerBedragen(){
   var sl  = slotById(dslot.value);
-  var bon = MONTAGE + sl.prijs
+  var bon = MONTAGE - FIETSENMAKER_KORTING + sl.prijs
           + (byId('d-twee').checked ? MONTAGE_2 + sl.prijs : 0)
          ;
-  var com = Math.round(bon * DEALER_COMMISSIE * 100) / 100;
-  byId('d-pct').textContent  = Math.round(DEALER_COMMISSIE * 100);
+  var com = FIETSENMAKER_VERGOEDING;
   byId('d-bon').textContent  = euro(bon);
   byId('d-com').textContent  = euro(com);
   byId('d-fact').textContent = euro(Math.round((bon - com) * 100) / 100);
@@ -95,7 +94,7 @@ byId('d-stuur').addEventListener('click', function(){
     'Tweede anker: '+ (byId('d-twee').checked ? 'ja' : 'nee'),
     '',
     'Op de bon van de klant: ' + euro(g.bon),
-    'Commissie dealer: '       + euro(g.com),
+    'Vergoeding fietsenmaker: ' + euro(g.com) + ' (klant kreeg ' + euro(FIETSENMAKER_KORTING) + ' korting)',
     'Wij factureren de dealer: ' + euro(g.fact),
     '',
     'Opmerkingen: '+ (byId('d-opm').value.trim() || 'geen'),
@@ -111,7 +110,7 @@ byId('d-stuur').addEventListener('click', function(){
   function dealerKlaar(){
     byId('d-done-txt').textContent =
       tv('Bedankt. Zet {bon} op de bon van {klant}. Wij nemen binnen een werkdag contact op om de plek af te stemmen en de montagedag in te plannen. '
-        + 'Daarna sturen we jou een factuur van {factuur}, je commissie van {commissie} is er dan al vanaf.',
+        + 'Daarna sturen we jou een factuur van {factuur}, je vergoeding van {commissie} is er dan al vanaf.',
         {bon: euro(g.bon), klant: byId('d-knaam').value.trim(), factuur: euro(g.fact), commissie: euro(g.com)});
     byId('d-done').classList.add('on');
     scrollNaar(byId('d-done'));
