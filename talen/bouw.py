@@ -29,7 +29,8 @@ OG_LOCALE = {'nl': 'nl_NL', 'en': 'en_GB', 'de': 'de_DE', 'es': 'es_ES', 'zh': '
 TAALLABEL = {'nl': 'Taal', 'en': 'Language', 'de': 'Sprache', 'es': 'Idioma', 'zh': '语言'}
 SITE = 'https://muurslot.com'
 PAGINAS = ['index', 'zo-werkt-het', 'het-anker', 'verzekering', 'veelgestelde-vragen', 'over-ons',
-           'zakelijk', 'muuranker-fiets', 'muuranker-bakfiets', 'muuranker-motor', '404']
+           'zakelijk', 'muuranker-fiets', 'muuranker-bakfiets', 'muuranker-motor', 'grondanker', 'art-keurmerk',
+           'muuranker-plaatsen-kosten', '404']
 
 INLINE = {'a', 'b', 'strong', 'i', 'em', 'span', 'small', 's', 'br', 'sup', 'sub', 'abbr', 'code',
           'time', 'mark', 'u', 'wbr', 'q', 'cite', 'dfn', 'kbd', 'var', 'bdi', 'bdo', 'data'}
@@ -179,7 +180,7 @@ def attribuut_teksten(soup):
 def json_ld_teksten(obj, uit):
     if isinstance(obj, dict):
         for k, v in obj.items():
-            if k in ('name', 'description', 'alternateName') and isinstance(v, str) and v != 'Muurslot':
+            if k in ('name', 'description', 'alternateName', 'text') and isinstance(v, str) and v != 'Muurslot':
                 uit.append(v)
             elif k == 'areaServed' and isinstance(v, dict) and isinstance(v.get('name'), str):
                 uit.append(v['name'])
@@ -208,12 +209,14 @@ def woordenlijst(taal):
 def vertaal_json_ld(obj, W, mis, taal, pagina):
     if isinstance(obj, dict):
         for k, v in list(obj.items()):
-            if k in ('name', 'description', 'alternateName') and isinstance(v, str) and v != 'Muurslot':
+            if k in ('name', 'description', 'alternateName', 'text') and isinstance(v, str) and v != 'Muurslot':
                 obj[k] = W.get(norm(v)) or (mis.append(norm(v)) or v)
             elif k == 'areaServed' and isinstance(v, dict) and isinstance(v.get('name'), str):
                 v['name'] = W.get(norm(v['name'])) or (mis.append(norm(v['name'])) or v['name'])
             elif k == 'url' and isinstance(v, str) and v.startswith(SITE):
                 obj[k] = SITE + url(taal, pagina)
+            elif k == 'item' and isinstance(v, str) and v.startswith(SITE):
+                obj[k] = SITE + herschrijf_url(v[len(SITE):] or '/', taal)
             else:
                 vertaal_json_ld(v, W, mis, taal, pagina)
     elif isinstance(obj, list):

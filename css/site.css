@@ -325,6 +325,12 @@ h2,section h1{font-size:clamp(26px,3.2vw,38px);max-width:20ch}
 .tab tbody th{font-family:var(--display);font-weight:700;font-size:16px;color:var(--ink);white-space:nowrap}
 .tab tr.uitgelicht th,.tab tr.uitgelicht td{background:var(--tint-go)}
 .tab tr:last-child th,.tab tr:last-child td{border-bottom:0}
+.tab.tab-smal{min-width:0}
+.tab-smal tbody th{white-space:normal;min-width:5.5em}
+.ov > div{min-width:0}
+.ov .tab-scroll{max-width:100%;margin-top:14px}
+.ov .tab-uitleg{margin-bottom:28px}
+@media (max-width:560px){.tab-smal th,.tab-smal td{padding:11px 10px;font-size:14px}.tab-smal tbody th{font-size:14.5px}}
 .tab-uitleg{margin-top:11px;font-size:14px;color:var(--zinc-dim)}
 .tab-hint{display:none;margin:-6px 0 10px;font-size:13.5px;color:var(--zinc-dim)}
 @media(max-width:820px){.tab-hint{display:block}}
